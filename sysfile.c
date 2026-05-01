@@ -81,10 +81,12 @@ sys_read(void)
 int
 sys_write(void)
 {
+  cprintf("[PID=%d] write syscall called\n", myproc()->pid);
+  cprintf("[KERNEL] sys_write invoked!\n");
   struct file *f;
   int n;
   char *p;
-
+  cprintf("[PID=%d] write syscall called\n", myproc()->pid);
   if(argfd(0, 0, &f) < 0 || argint(2, &n) < 0 || argptr(1, &p, n) < 0)
     return -1;
   return filewrite(f, p, n);

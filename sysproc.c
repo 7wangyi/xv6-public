@@ -89,3 +89,9 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+int
+sys_hello(void)
+{
+  cprintf("Hello from Kernel! This is my custom syscall!\n");
+  return 0;
+}
